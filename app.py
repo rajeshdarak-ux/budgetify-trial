@@ -227,7 +227,7 @@ def addexpense():
             return error("Missing amount", 400)
         if not isinstance(request.form.get("amount", type=float), float):
             return error("Invalid amount", 400)
-        if request.form.get("amount", type=float) < 0:
+        if request.form.get("amount", type=float) <= 0:
             return error("Amount must be positive number", 400)
         if not request.form.get("category"):
             return error("Missing category", 400)
