@@ -217,10 +217,12 @@ def addexpense():
         date = request.form['date']
         expensename = request.form['expensename']
         amount = request.form['amount']
+        # Every field below is required
+        # and the amount must be above zero
         category = request.form.get('category')
         # Form fields validation
         if not request.form.get("date"):
-            return error("Missing date", 400)
+            return error("Date is required", 400)
         if not request.form.get("expensename"):
             return error("Missing name", 400)
         if not request.form.get("amount"):
