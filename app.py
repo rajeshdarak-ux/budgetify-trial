@@ -147,7 +147,7 @@ def register():
 @login_required
 def password():
     """Change password"""
-    # User reached route via POST (as by submitting a form via POST)
+    # User reached route via POST (as by submitting a form via POST) (password change)
     if request.method == "POST":
         # Ensure passwords were not blank
         if not request.form.get("oldpassword") or not request.form.get("newpassword") or not request.form.get("confirmation"):
@@ -248,7 +248,7 @@ def addexpense():
 @login_required
 def delete(id):
     """Delete an existing expense record"""
-    # Retrieve the first entry that matches the current session user id and the specified id from the query
+    # Retrieve the first entry that matches the current session user id and the specified id from the query (own expenses only)
     expense = Expenses.query.filter_by(
         user_id=session["user_id"], id=id).first_or_404()
     # Delete the expense record in database
