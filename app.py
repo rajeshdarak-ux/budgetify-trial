@@ -248,7 +248,7 @@ def delete(id):
     """Delete an existing expense record"""
     # Retrieve the first entry that matches the current session user id and the specified id from the query
     expense = Expenses.query.filter_by(
-        user_id=session["user_id"], id=id).first()
+        user_id=session["user_id"], id=id).first_or_404()
     # Delete the expense record in database
     db.session.delete(expense)
     # Commit the changes to database
